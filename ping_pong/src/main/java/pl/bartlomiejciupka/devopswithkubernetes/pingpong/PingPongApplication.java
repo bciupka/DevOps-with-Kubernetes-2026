@@ -74,3 +74,12 @@ class PingPongController {
         return ResponseEntity.ok(pingPongService.getCount());
     }
 }
+
+@RestController
+class PingPongHealthcheckController {
+
+    @GetMapping
+    public ResponseEntity<Void> healthcheck() {
+        return ResponseEntity.ok().build();
+    }
+}
