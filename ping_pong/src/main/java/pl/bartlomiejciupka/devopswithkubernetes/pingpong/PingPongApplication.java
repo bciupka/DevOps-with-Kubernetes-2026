@@ -9,7 +9,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @SpringBootApplication
@@ -56,7 +55,6 @@ class PingPongService {
 }
 
 @RestController
-@RequestMapping("/pingpong")
 class PingPongController {
     private final PingPongService pingPongService;
 
@@ -73,12 +71,8 @@ class PingPongController {
     public ResponseEntity<String> getPings() {
         return ResponseEntity.ok(pingPongService.getCount());
     }
-}
 
-@RestController
-class PingPongHealthcheckController {
-
-    @GetMapping
+    @GetMapping("/health")
     public ResponseEntity<Void> healthcheck() {
         return ResponseEntity.ok().build();
     }

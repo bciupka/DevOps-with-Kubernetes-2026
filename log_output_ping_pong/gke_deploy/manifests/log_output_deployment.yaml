@@ -30,7 +30,7 @@ spec:
             - containerPort: 8000
           env:
             - name: PINGPONG_URL
-              value: http://pingpong-svc:1234/pingpong
+              value: http://pingpong-svc:1234
             - name: OUTPUT_FILE
               value: /usr/src/app/files/outputFile.txt
             - name: MESSAGE
