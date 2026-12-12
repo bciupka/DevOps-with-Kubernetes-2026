@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: theproject-spa-dep
+  namespace: project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: theprojectspa
+  template:
+    metadata:
+      labels:
+        app: theprojectspa
+    spec:
+      containers:
+        - name: theprojectspa
+          image: PROJECT-SPA/IMAGE
+          imagePullPolicy: "IfNotPresent"
+          ports:
+            - containerPort: 80

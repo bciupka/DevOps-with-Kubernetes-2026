@@ -15,7 +15,7 @@ public class ImageController {
         this.imageService = imageService;
     }
 
-    @GetMapping(value = "/image", produces = MediaType.IMAGE_JPEG_VALUE)
+    @GetMapping(produces = MediaType.IMAGE_JPEG_VALUE)
     public ResponseEntity<byte[]> rotatingImage() {
         return ResponseEntity.ok(imageService.getImage());
     }

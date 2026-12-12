@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+metadata:
+  namespace: project
+resources:
+  - namespace.yaml
+  - infrastructure/pvclaim.yaml
+  - manifests/configmap.yaml
+  - manifests/secret.yaml
+  - manifests/postgres_statefulset.yaml
+  - manifests/deployment.yaml
+  - manifests/todo-back-deployment.yaml
+  - manifests/todo-cronjob.yaml
+  - manifests/spa-deployment.yaml
+  - manifests/gateway.yaml
+images:
+  - name: PROJECT/IMAGE
+    newName: bciupka/the-project
+    newTag: "1.0"
+  - name: PROJECT-SPA/IMAGE
+    newName: bciupka/the-project-spa
+    newTag: "1.0"
+  - name: PROJECT-TODO/IMAGE
+    newName: bciupka/the-project-todo-back
+    newTag: "1.0"

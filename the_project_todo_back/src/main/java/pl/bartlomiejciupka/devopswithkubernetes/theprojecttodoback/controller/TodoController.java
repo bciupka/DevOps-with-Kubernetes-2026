@@ -13,7 +13,7 @@ import pl.bartlomiejciupka.devopswithkubernetes.theprojecttodoback.service.TodoS
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/todos")
+@RequestMapping("/api")
 public class TodoController {
     private final TodoService todoService;
     private static final Logger log = LoggerFactory.getLogger(TodoController.class);
