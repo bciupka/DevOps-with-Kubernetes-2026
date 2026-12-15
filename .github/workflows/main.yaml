@@ -2,6 +2,8 @@ name: Release application
 
 on:
   push:
+    branches:
+      - "**"
 
 permissions:
   contents: read
@@ -20,6 +22,7 @@ env:
   SPA_IMAGE: the-project-spa
   SPA_SERVICE: theproject-spa-dep
   BRANCH: ${{ github.ref_name }}
+  NAMESPACE: ${{ github.ref_name == 'main' && 'project' || github.ref_name }}
 
 jobs:
   build-publish-deploy:
@@ -79,13 +82,17 @@ jobs:
       - name: Deploy
         working-directory: the_project_deploy/gke_deploy
         run: |
+          kubectl create namespace $NAMESPACE || true
+          kubectl config set-context --current --namespace=$NAMESPACE
+          kustomize edit set namespace $NAMESPACE
+
           kustomize edit set image "PROJECT/IMAGE=$PROJECT_IMAGE_TAG"
           kustomize edit set image "PROJECT-TODO/IMAGE=$TODO_IMAGE_TAG"
           kustomize edit set image "PROJECT-SPA/IMAGE=$SPA_IMAGE_TAG"
 
           kustomize build . | kubectl apply -f -
 
-          kubectl rollout status deployment "$PROJECT_SERVICE" -n project
-          kubectl rollout status deployment "$TODO_SERVICE" -n project
-          kubectl rollout status deployment "$SPA_SERVICE" -n project
-          kubectl get services -n project -o wide
+          kubectl rollout status deployment "$PROJECT_SERVICE"
+          kubectl rollout status deployment "$TODO_SERVICE"
+          kubectl rollout status deployment "$SPA_SERVICE"
+          kubectl get services -o wide

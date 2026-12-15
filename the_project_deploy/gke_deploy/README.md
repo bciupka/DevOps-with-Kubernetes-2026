@@ -14,9 +14,10 @@ kubectl -n project get gateway the-project-gateway --watch
 
 App is going to be auto-deployed with a push to this repo. GH actions workflow is set up. It may take a few minutes to complete.
 It is essential to give the GKE nodes a permission to download images from Google Artifact Repository.
+Each branch is automatically deployed to a separate namespace. The main branch uses "project" namespace.
 
 ```bash
-kubectl -n project get deployments --watch # gateway can have its public ID from previous rollout
+kubectl -n <namespace> get deployments --watch # gateway can have its public ID from previous rollout
 ```
 
 ## Verify
