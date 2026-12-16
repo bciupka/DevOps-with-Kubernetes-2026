@@ -28,3 +28,14 @@ Once the gateway has an `ADDRESS` and `PROGRAMMED` is `True`, we can use the fol
 - `http://ADDRESS/api/image` returns the cached image.
 - `GET http://ADDRESS/api/todos` returns the todo list as JSON.
 - `POST http://ADDRESS/api/todos` creates a todo.
+
+## Namespace auto deletion
+
+Deleting a branch automatically triggers a workflow that deletes a corresponding Kubenetes namespace with all its resources.
+
+To verify deletion:
+
+```bash
+git push origin --delete branch <name>
+kubectl get namespaces
+```

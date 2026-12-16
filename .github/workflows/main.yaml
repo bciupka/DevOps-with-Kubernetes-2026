@@ -29,6 +29,7 @@ jobs:
     name: Build, publish, deploy
     runs-on: ubuntu-latest
     environment: GKE_PROJECT
+    if: github.event.deleted == false
 
     steps:
       - name: Checkout
