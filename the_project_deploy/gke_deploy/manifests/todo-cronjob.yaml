@@ -4,6 +4,7 @@ metadata:
   name: todo-cron-add-todo
   namespace: project
 spec:
+  concurrencyPolicy: Forbid
   jobTemplate:
     spec:
       template:
@@ -29,4 +30,3 @@ spec:
                   http://the-project-todo-back-svc:1234/api
 
   schedule: "0 * * * *"
-

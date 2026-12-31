@@ -91,6 +91,10 @@ jobs:
           kustomize edit set image "PROJECT-TODO/IMAGE=$TODO_IMAGE_TAG"
           kustomize edit set image "PROJECT-SPA/IMAGE=$SPA_IMAGE_TAG"
 
+          if [ "$BRANCH" = "main" ]; then
+            kustomize edit add resource manifests/backup-cronjob.yaml
+          fi
+
           kustomize build . | kubectl apply -f -
 
           kubectl rollout status deployment "$PROJECT_SERVICE"

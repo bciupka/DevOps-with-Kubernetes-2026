@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  namespace: project
+  name: backup-sa
+
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: todo-backup
+  namespace: project
+spec:
+  schedule: "0 0 * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          serviceAccountName: backup-sa
+          initContainers:
+            - name: postgres-backup
+              image: postgres:18
+              env:
+                - name: PGHOST
+                  value: postgres-svc
+                - name: PGDATABASE
+                  valueFrom:
+                    configMapKeyRef:
+                      name: the-project-configmap
+                      key: TODO_POSTGRES_DB
+                - name: PGUSER
+                  valueFrom:
+                    configMapKeyRef:
+                      name: the-project-configmap
+                      key: TODO_POSTGRES_USER
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: the-project-secret
+                      key: TODO_POSTGRES_PASSWORD
+              command:
+                - /bin/sh
+                - -ec
+              args:
+                - |
+                  pg_dump -v > /backup/backup.sql
+              volumeMounts:
+                - mountPath: /backup
+                  name: backup
+
+          containers:
+            - name: upload-backup
+              image: gcr.io/google.com/cloudsdktool/google-cloud-cli:stable
+              command:
+                - /bin/sh
+                - -ec
+              args:
+                - |
+                  gcloud storage cp /backup/backup.sql gs://dwk-gke-516414-todo-backups/backup-$(date +%s).sql
+              volumeMounts:
+                - mountPath: /backup
+                  name: backup
+
+          volumes:
+            - name: backup
+              emptyDir: {}
