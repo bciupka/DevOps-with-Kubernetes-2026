@@ -49,3 +49,7 @@ It works only on a main branch (if deployed automatically). Kustomize YAML doesn
 It uses Workload Identity Federation to GKE to authenticate without using service account key.
 
 CronJob is secured from overlapping jobs with `concurrencyPolicy` set to `Forbid`.
+
+## Resource requests and limits
+
+Resources requests and limits are set for containers in corresponding YAMLs. These values are set by observing actual usage and historical usage with Metrics Explorer at GCP.

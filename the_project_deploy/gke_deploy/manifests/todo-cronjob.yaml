@@ -28,5 +28,12 @@ spec:
                   -H 'Content-Type: application/json' \
                   -d "{\"description\":\"Read $URL\"}" \
                   http://the-project-todo-back-svc:1234/api
+              resources:
+                requests:
+                  cpu: 20m
+                  memory: 10Mi
+                limits:
+                  cpu: 100m
+                  memory: 50Mi
 
   schedule: "0 * * * *"
