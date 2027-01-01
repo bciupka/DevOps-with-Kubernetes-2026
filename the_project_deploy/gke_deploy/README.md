@@ -53,3 +53,7 @@ CronJob is secured from overlapping jobs with `concurrencyPolicy` set to `Forbid
 ## Resource requests and limits
 
 Resources requests and limits are set for containers in corresponding YAMLs. These values are set by observing actual usage and historical usage with Metrics Explorer at GCP.
+
+## Logs Explorer
+
+[Logs Explorer screenshot](./logs_explorer_screenshot.png) shows a log from Todo Backend after adding an example Todo.
