@@ -43,3 +43,4 @@
 - [3.8](https://github.com/bciupka/DevOps-with-Kubernetes-2026/tree/3.8/the_project_deploy/gke_deploy)
 - [3.9](https://github.com/bciupka/DevOps-with-Kubernetes-2026/tree/3.9/the_project_deploy/gke_deploy)
 - [3.10](https://github.com/bciupka/DevOps-with-Kubernetes-2026/tree/3.10/the_project_deploy/gke_deploy)
+- [3.11](https://github.com/bciupka/DevOps-with-Kubernetes-2026/tree/3.11/the_project_deploy/gke_deploy)
